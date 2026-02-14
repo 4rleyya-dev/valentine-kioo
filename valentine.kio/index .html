@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>HAPPY VALENTINE 💌</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ffd6e8,#ffc2f2,#f8b6ff);
+    color:white;
+}
+
+.container{
+    margin-top:150px;
+}
+
+input{
+    padding:12px;
+    border-radius:20px;
+    border:none;
+    text-align:center;
+    font-size:16px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4da6;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.photo{
+    width:200px;
+    border-radius:20px;
+    margin:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.letter{
+    max-width:600px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:25px;
+    line-height:1.7;
+    font-size:16px;
+}
+
+.tickets{
+    margin:60px 20px;
+}
+
+.ticket{
+    background:white;
+    color:#ff4da6;
+    width:280px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    cursor:pointer;
+}
+
+.ticket-number{
+    font-size:12px;
+    opacity:0.6;
+}
+
+#noBtn{
+    position:absolute;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+<source src="jadikanlah-aku-pacarmu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="passwordPage">
+    <h1>This page is only for bibei 💕</h1>
+    <p>Enter the secret date</p>
+    <input type="password" id="passwordInput">
+    <br>
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="errorMsg"></p>
+</div>
+
+<div id="mainContent" style="display:none;">
+
+    <h1>Kioo 💕</h1>
+    <p>WILL YOU BE MY VALENTINE?</p>
+
+    <img src="foto1.jpg" class="photo">
+    <img src="foto2.jpg" class="photo">
+
+    <br>
+    <button onclick="yesClicked()">Always 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">GA</button>
+
+    <div class="letter">
+        <h2>for bibei</h2>
+        <p>
+        Lucu ya, how someone who once broke me can still make my heart soft.
+Kamu itu emang puki, sometimes acting like a stray dog who forgot where home. but somehow
+you still come back, and I still care.
+        </p>
+        <p>
+        Thanks for the memories, the good ones and the hurtful ones; both taught me something.
+I don’t know why I still have space for you, maybe because deep down I know you’re not all bad you’re just a mess I once loved too deeply.
+        </p>
+        <p>
+        I still care, I still feel something, dan aku masih rumah kamu…
+tapi buat kamu di versi yang lebih baik, yang tahu cara menghargai aku.
+        </p>
+        <p>
+       Happy Valentine’s, Bibei.
+If you want me, then let it be just me and no one else.”
+        </p>
+        <p>— always yours 🤍</p>
+    </div>
+
+    <div class="tickets">
+        <h2>For You 🎟️</h2>
+
+        <div class="ticket" onclick="redeem('HUG TICKET')">
+            <div class="ticket-number">#270524</div>
+            <h3>HUG TICKET</h3>
+            <p>One warm hug. Valid anytime you need comfort.</p>
+        </div>
+
+        <div class="ticket" onclick="redeem('KISS TICKET')">
+            <div class="ticket-number">#270524</div>
+            <h3>KISS TICKET</h3>
+            <p>One soft kiss. No expiration date.</p>
+        </div>
+
+        <div class="ticket" onclick="redeem('CUDDLE TICKET')">
+            <div class="ticket-number">#270524</div>
+            <h3>CUDDLE TICKET</h3>
+            <p>Unlimited safe place. Non-transferable.</p>
+        </div>
+    </div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+function checkPassword(){
+    var pw = document.getElementById("passwordInput").value;
+    if(pw === "270524"){
+        document.getElementById("passwordPage").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        document.getElementById("bgm").play();
+    } else {
+        document.getElementById("errorMsg").innerHTML="Wrong password 😜";
+    }
+}
+
+function moveButton(){
+    var btn = document.getElementById("noBtn");
+    btn.style.left = Math.random()*300 + "px";
+    btn.style.top = Math.random()*300 + "px";
+}
+
+function yesClicked(){
+    startConfetti();
+    alert("Forever starts now 💖");
+}
+
+function redeem(type){
+    alert(type + " redeemed 💕");
+}
+
+/* Confetti */
+var canvas=document.getElementById("confetti");
+var ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+var pieces=[];
+
+function startConfetti(){
+    for(var i=0;i<100;i++){
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            r:Math.random()*5+2,
+            d:Math.random()*3
+        });
+    }
+    animate();
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var i=0;i<pieces.length;i++){
+        var p=pieces[i];
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="white";
+        ctx.fill();
+        p.y+=p.d;
+        if(p.y>canvas.height) p.y=0;
+    }
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
